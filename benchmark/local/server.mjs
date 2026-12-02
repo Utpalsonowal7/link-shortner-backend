@@ -3,11 +3,11 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
-const repositoryDirectory = resolve(scriptDirectory, "../..");
 const runtimeDirectory = resolve(
      process.env.BENCHMARK_RUNTIME_DIR || "/tmp/lnkshrt-local-benchmark",
 );
 mkdirSync(runtimeDirectory, { recursive: true });
+mkdirSync(resolve(runtimeDirectory, "logs"), { recursive: true });
 process.chdir(runtimeDirectory);
 
 function requireLocalService(name) {
